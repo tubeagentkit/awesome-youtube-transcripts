@@ -57,6 +57,7 @@ Use these when you need transcripts from servers that YouTube blocks, or don't w
 - [TranscriptAPI](https://transcriptapi.com) - YouTube transcripts, search, channels and playlists, with an MCP server.
 - [TranscriptOut](https://transcriptout.com) - YouTube transcript API with agent skills and an MCP server.
 - [YouTube Transcript (youtube-transcript.io)](https://www.youtube-transcript.io) - Web tool and API for YouTube transcripts.
+- [YouTube Transcript AI (Apify)](https://apify.com/plainprobe/youtube-transcript-ai) - Transcripts of YouTube videos, playlists or channels as text, timestamped segments and RAG-ready chunks, through the Apify API.
 
 ## MCP servers
 
