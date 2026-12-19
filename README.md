@@ -95,6 +95,7 @@ Use these when you need transcripts from servers that YouTube blocks, or don't w
 - [zarazhangrui/youtube-digest](https://github.com/zarazhangrui/youtube-digest) - Turns videos into study material with transcripts, bilingual translation and notes.
 - [DevRico003/youtube_summarizer](https://github.com/DevRico003/youtube_summarizer) - Next.js app for AI summaries of YouTube videos.
 - [jimmc414/onefilellm](https://github.com/jimmc414/onefilellm) - Combines GitHub repos, papers, web pages and YouTube transcripts into one text file for an LLM prompt.
+- [tubeagentkit/youtube-transcript-userscript](https://github.com/tubeagentkit/youtube-transcript-userscript) - Userscript for Tampermonkey or Violentmonkey that adds a Transcript button to YouTube videos and Shorts, opening the timestamped transcript on GetYouTubeTranscript in a new tab.
 
 ## Bulk and archiving
 
