@@ -25,6 +25,7 @@ Entries are open source unless they are in [Hosted APIs](#hosted-apis). Star cou
 | Download subtitle files from the command line | [yt-dlp](https://github.com/yt-dlp/yt-dlp#subtitle-options) with `--write-subs --write-auto-subs --skip-download` |
 | Transcribe a video that has no captions | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) or [whisper.cpp](https://github.com/ggml-org/whisper.cpp) on the downloaded audio |
 | Fetch transcripts from a server or cloud function | A [hosted API](#hosted-apis), or a library behind your own proxies. YouTube often blocks requests from cloud IP ranges ([details](https://github.com/jdepoix/youtube-transcript-api#working-around-ip-bans-requestblocked-or-ipblocked-exception)) |
+| Download every transcript from a channel or playlist | [yt-dlp](https://github.com/yt-dlp/yt-dlp#subtitle-options) on your own machine, or a script from [Bulk and archiving](#bulk-and-archiving) |
 | Let an AI assistant read YouTube videos | An [MCP server](#mcp-servers) or an [agent skill](#agent-skills) |
 
 ## Libraries
@@ -99,6 +100,8 @@ Use these when you need transcripts from servers that YouTube blocks, or don't w
 
 ## Bulk and archiving
 
+- [HuberNicolas/youtube-transcript-downloader](https://github.com/HuberNicolas/youtube-transcript-downloader) - Downloads the transcripts of videos and playlists as text, JSON, SRT or WebVTT files.
+- [tubeagentkit/youtube-channel-transcript-downloader](https://github.com/tubeagentkit/youtube-channel-transcript-downloader) - One Python file that saves every transcript from a channel or playlist, one file per video plus an index, through the GetYouTubeTranscript API. Reruns fetch only new videos.
 - [openzim/youtube](https://github.com/openzim/youtube) - Packs a channel or playlist, with its subtitles, into an offline ZIM archive for Kiwix.
 - [Ebrizzzz/Youtube-playlist-to-formatted-text](https://github.com/Ebrizzzz/Youtube-playlist-to-formatted-text) - Desktop app that pulls a playlist's transcripts and turns them into a formatted book with Gemini.
 - [Dicklesworthstone/bulk_transcribe_youtube_videos_from_playlist](https://github.com/Dicklesworthstone/bulk_transcribe_youtube_videos_from_playlist) - Transcribes a whole playlist with Whisper.
