@@ -105,7 +105,7 @@ Side-by-side comparison of these and other YouTube MCP servers (hosted and local
 ## Bulk and archiving
 
 - [HuberNicolas/youtube-transcript-downloader](https://github.com/HuberNicolas/youtube-transcript-downloader) - Downloads the transcripts of videos and playlists as text, JSON, SRT or WebVTT files.
-- [tubeagentkit/youtube-channel-transcript-downloader](https://github.com/tubeagentkit/youtube-channel-transcript-downloader) - One Python file that saves every transcript from a channel or playlist, one file per video plus an index, through the GetYouTubeTranscript API. Reruns fetch only new videos.
+- [tubeagentkit/youtube-channel-transcript-downloader](https://github.com/tubeagentkit/youtube-channel-transcript-downloader) - One Python file that saves every transcript from a channel or playlist, one file per video plus an index, through the GetYouTubeTranscript API. Reruns fetch only new videos. Also on PyPI: `pip install youtube-channel-transcripts`.
 - [openzim/youtube](https://github.com/openzim/youtube) - Packs a channel or playlist, with its subtitles, into an offline ZIM archive for Kiwix.
 - [Ebrizzzz/Youtube-playlist-to-formatted-text](https://github.com/Ebrizzzz/Youtube-playlist-to-formatted-text) - Desktop app that pulls a playlist's transcripts and turns them into a formatted book with Gemini.
 - [Dicklesworthstone/bulk_transcribe_youtube_videos_from_playlist](https://github.com/Dicklesworthstone/bulk_transcribe_youtube_videos_from_playlist) - Transcribes a whole playlist with Whisper.
