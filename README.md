@@ -27,6 +27,8 @@ Entries are open source unless they are in [Hosted APIs](#hosted-apis). Star cou
 | Fetch transcripts from a server or cloud function | A [hosted API](#hosted-apis), or a library behind your own proxies. YouTube often blocks requests from cloud IP ranges ([details](https://github.com/jdepoix/youtube-transcript-api#working-around-ip-bans-requestblocked-or-ipblocked-exception)) |
 | Download every transcript from a channel or playlist | [yt-dlp](https://github.com/yt-dlp/yt-dlp#subtitle-options) on your own machine, or a script from [Bulk and archiving](#bulk-and-archiving) |
 | Let an AI assistant read YouTube videos | An [MCP server](#mcp-servers) or an [agent skill](#agent-skills) |
+| Read the transcript while watching, in the browser | A browser extension; [YouTube transcript Chrome extensions compared](https://getyoutubetranscript.com/best/youtube-transcript-chrome-extensions) (written by GetYouTubeTranscript) |
+| Summarize a video without writing code | See [Summarizers and apps](#summarizers-and-apps), or [YouTube video summarizers compared](https://getyoutubetranscript.com/best/youtube-video-summarizers) (written by GetYouTubeTranscript) |
 
 ## Libraries
 
