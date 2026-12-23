@@ -112,6 +112,7 @@ Use these when you need transcripts from servers that YouTube blocks, or don't w
 - [yt-dlp subtitle options](https://github.com/yt-dlp/yt-dlp#subtitle-options) - Every flag for choosing subtitle languages and formats.
 - [youtube-transcript-errors](https://github.com/tubeagentkit/youtube-transcript-errors) - What each transcript error means, what triggers it and what to do about it.
 - [youtube-transcript-benchmark](https://github.com/tubeagentkit/youtube-transcript-benchmark) - Open, reproducible comparison of transcript methods by success rate and latency.
+- [YouTube transcript API options compared](https://getyoutubetranscript.com/blog/best-youtube-transcript-apis) - The youtube-transcript-api library, yt-dlp, Apify, TranscriptAPI, Supadata and GetYouTubeTranscript side by side on price, platforms and where each one breaks in production (written by GetYouTubeTranscript).
 
 ## Contributing
 
