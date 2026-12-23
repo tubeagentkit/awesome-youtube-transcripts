@@ -69,6 +69,8 @@ Use these when you need transcripts from servers that YouTube blocks, or don't w
 - [tubeagentkit/youtube-mcp](https://github.com/tubeagentkit/youtube-mcp) - Transcripts, search, channels and playlists through the GetYouTubeTranscript API. Remote HTTP or local stdio.
 - [ZeroPointRepo/youtube-mcp](https://github.com/ZeroPointRepo/youtube-mcp) - Transcripts, search, channels and playlists through the TranscriptAPI service.
 
+Side-by-side comparison of these and other YouTube MCP servers (hosted and local, tools, setup): [Best YouTube MCP servers compared](https://getyoutubetranscript.com/best/youtube-mcp-servers) (written by GetYouTubeTranscript).
+
 ## Agent skills
 
 [Agent Skills](https://agentskills.io) are folders of instructions that Claude Code, Cursor, Codex and similar agents load when a task matches.
