@@ -41,6 +41,23 @@ Google's [`captions.download`](https://developers.google.com/youtube/v3/docs/cap
 
 `RequestBlocked` and `IpBlocked` are about the network the request came from, not the video. Run the same script from a home or office connection, put it [behind proxies](https://github.com/jdepoix/youtube-transcript-api#working-around-ip-bans-requestblocked-or-ipblocked-exception), or call a [hosted API](#hosted-apis), where the provider handles the blocking. [What each error means](https://github.com/tubeagentkit/youtube-transcript-errors).
 
+### How do I fix "YouTubeTranscriptApi has no attribute get_transcript"?
+
+youtube-transcript-api 1.2.0 removed `get_transcript()` and `list_transcripts()`. Create the object first, then call `fetch()` or `list()`. `to_raw_data()` gives the old list of dictionaries, so the rest of an older script keeps working:
+
+```python
+from youtube_transcript_api import YouTubeTranscriptApi
+
+# before: YouTubeTranscriptApi.get_transcript(video_id, languages=["de", "en"])
+transcript = YouTubeTranscriptApi().fetch(video_id, languages=["de", "en"]).to_raw_data()
+```
+
+Without `to_raw_data()` you may see `'FetchedTranscriptSnippet' object is not subscriptable`: use `snippet.text` instead of `snippet["text"]`. [The other errors old code gives](https://github.com/tubeagentkit/youtube-transcript-errors#errors-from-code-written-for-an-older-version). Tested on five versions on 30 December 2026.
+
+### Why does youtube-transcript (npm) say "Transcript is disabled on this video" when the video has captions?
+
+Often because YouTube blocked your server, not because of the video. In version 1.3.1 the package gives this message whenever the page has no caption list, and YouTube's "confirm you're not a bot" page has none. An HTTP 429 can also show up as `The video is no longer available` or `No transcripts are available for this video`. Open the video in a browser: if captions show there, run the code from a home or office connection, send it through a proxy, or call a [hosted API](#hosted-apis). [What each message can mean](https://github.com/tubeagentkit/youtube-transcript-errors#javascript-youtube-transcript-on-npm).
+
 ### YouTube's "Show transcript" is not working or missing. How else can I get the transcript?
 
 Check these first. YouTube's own steps are "In the video description, click Show transcript" ([YouTube Help](https://support.google.com/youtube/answer/15930243?hl=en)):
@@ -318,7 +335,7 @@ Side-by-side comparison of these and other YouTube MCP servers (hosted and local
 
 - [Working around IP bans](https://github.com/jdepoix/youtube-transcript-api#working-around-ip-bans-requestblocked-or-ipblocked-exception) - Why transcript requests from cloud servers get `RequestBlocked` or `IpBlocked`, and how proxies help.
 - [yt-dlp subtitle options](https://github.com/yt-dlp/yt-dlp#subtitle-options) - Every flag for choosing subtitle languages and formats.
-- [youtube-transcript-errors](https://github.com/tubeagentkit/youtube-transcript-errors) - What each transcript error means, what triggers it and what to do about it.
+- [youtube-transcript-errors](https://github.com/tubeagentkit/youtube-transcript-errors) - What each error from youtube-transcript-api (Python), youtube-transcript (npm) and yt-dlp means, what triggers it and what to do about it.
 - [youtube-transcript-benchmark](https://github.com/tubeagentkit/youtube-transcript-benchmark) - Open, reproducible comparison of transcript methods by success rate and latency.
 - [YouTube transcript API options compared](https://getyoutubetranscript.com/blog/best-youtube-transcript-apis) - The youtube-transcript-api library, yt-dlp, Apify, TranscriptAPI, Supadata and GetYouTubeTranscript side by side on price, platforms and where each one breaks in production (written by GetYouTubeTranscript).
 
