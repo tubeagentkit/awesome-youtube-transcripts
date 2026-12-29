@@ -64,6 +64,27 @@ If it has none, use [speech-to-text](#speech-to-text-for-videos-without-captions
 
 The mobile website, m.youtube.com, shows no transcript button, so opening the video in a phone browser does not help.
 
+### What are the alternatives to youtube-transcript-api in Python?
+
+It depends on why you want to leave it.
+
+**You get `IpBlocked` or `RequestBlocked`:** another free library will not fix that, because the block is on your connection. On 29 December 2026 YouTube was refusing caption requests from our home connection, and all four libraries below failed on all eight videos we tried: youtube-transcript-api with `IpBlocked`, the other three with `HTTP Error 429`. Wait, change network, use proxies, or call a hosted API:
+
+- [getyoutubetranscript](https://github.com/tubeagentkit/youtube-transcript-api-python) - Python client for the GetYouTubeTranscript API (which maintains this list).
+- [supadata](https://pypi.org/project/supadata/) - Python client for Supadata.
+- Any other [hosted API](#hosted-apis), called with `requests`.
+
+**You need something else from the library:**
+
+| Package | Choose it when | Captions as |
+| --- | --- | --- |
+| [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) | You only need the text and its timings | Python objects, plus JSON, SRT, VTT and plain text formatters |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | You also want the video, audio or metadata, or whole channels | Files (VTT, SRT, JSON3), or caption links from `extract_info()` |
+| [pytubefix](https://github.com/JuanBindez/pytubefix) | You already download videos with it | SRT or plain text from `yt.captions` |
+| [pytube](https://github.com/pytube/pytube) | You have older pytube code. It is being updated again: 17.1.0 came out on 27 December 2026 | SRT, VTT, JSON or plain text from `yt.captions` |
+
+**The video has no captions:** none of these can help. Use [speech-to-text](#speech-to-text-for-videos-without-captions).
+
 ### How do I download YouTube subtitles as an SRT file?
 
 With [yt-dlp](https://github.com/yt-dlp/yt-dlp) and ffmpeg installed:
