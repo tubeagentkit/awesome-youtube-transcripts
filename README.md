@@ -95,6 +95,27 @@ yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs "en-orig,en" -
 
 This saves the English subtitles, written or automatic, without the video. `en-orig` is the original automatic track, and `-i` keeps going when the other one is refused. For another language, replace `en` in both places. Errors 403 and 429 are covered in [the next question](#how-do-i-get-youtube-subtitles-with-yt-dlp-without-error-403-or-429).
 
+### What are the alternatives to DownSub for downloading subtitles?
+
+First check why you are leaving it.
+
+**It finds no subtitles for your video:** [DownSub's own answer](https://downsub.com/sites/youtube) is that the video has no subtitle track, or the words are part of the picture. Another caption downloader will not find any either. Use [speech-to-text](#speech-to-text-for-videos-without-captions).
+
+**You want the same free download somewhere else:**
+
+| Tool | Choose it when | Saves | Account |
+| --- | --- | --- | --- |
+| [SaveSubs](https://savesubs.com/sites) | You want the closest match: paste a link from YouTube, Viki, Vimeo, Dailymotion, Facebook or KOCOWA | SRT, VTT, text | No |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp#subtitle-options) | You are fine with a command line, or need many videos at once | SRT, VTT, ASS, LRC | No |
+| [Ripify](https://ripify.co/transcribe/youtube-transcript) | You only need YouTube, in any caption language the video has | SRT, VTT, text | No |
+| [GetYouTubeTranscript](https://getyoutubetranscript.com/download-youtube-subtitles) (maintains this list) | You only need YouTube, and also want CSV, JSON or Markdown, or an API | SRT, VTT, text, CSV, JSON, Markdown | To save a file, not to read or copy |
+
+**You need a whole playlist:** on DownSub that is part of the paid plan. yt-dlp does it for free, see [every video in a channel or playlist](#how-do-i-get-the-transcripts-of-every-video-in-a-youtube-channel-or-playlist).
+
+**You download from WeTV, Viu or iQIYI:** stay with DownSub. It lists all three, and the three websites in the table do not.
+
+Taken from each tool's own pages on 29 December 2026; we did not test the downloads. Longer version with prices: [DownSub alternatives compared](https://getyoutubetranscript.com/best/downsub-alternatives) (written by GetYouTubeTranscript).
+
 ### How do I get YouTube subtitles with yt-dlp without error 403 or 429?
 
 **`HTTP Error 429: Too Many Requests` on subtitles** is usually about the track, not the number of requests. A [yt-dlp maintainer explains](https://github.com/yt-dlp/yt-dlp/issues/13831#issuecomment-3712613129) that only automatically translated captions are affected, and plain `en` can be one of those even on an English video. Ask for the original track with `--sub-langs en-orig`, or `--sub-langs ".*-orig"` when you don't know the spoken language. On three videos with automatic captions (yt-dlp 2026.10.26, home connection, 29 December 2026), `--sub-langs en` saved 0 of 3 and `--sub-langs "en-orig,en" -i` saved 3 of 3.
