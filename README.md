@@ -46,17 +46,30 @@ Google's [`captions.download`](https://developers.google.com/youtube/v3/docs/cap
 With [yt-dlp](https://github.com/yt-dlp/yt-dlp) and ffmpeg installed:
 
 ```sh
-yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs en --convert-subs srt "VIDEO_URL"
+yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs "en-orig,en" -i --convert-subs srt "VIDEO_URL"
 ```
 
-This saves the English subtitles, written or automatic, without the video. If YouTube starts answering `HTTP Error 429`, it is limiting your IP address: slow down with `-t sleep`, and see the [yt-dlp FAQ](https://github.com/yt-dlp/yt-dlp/wiki/FAQ).
+This saves the English subtitles, written or automatic, without the video. `en-orig` is the original automatic track, and `-i` keeps going when the other one is refused. For another language, replace `en` in both places. Errors 403 and 429 are covered in [the next question](#how-do-i-get-youtube-subtitles-with-yt-dlp-without-error-403-or-429).
+
+### How do I get YouTube subtitles with yt-dlp without error 403 or 429?
+
+**`HTTP Error 429: Too Many Requests` on subtitles** is usually about the track, not the number of requests. A [yt-dlp maintainer explains](https://github.com/yt-dlp/yt-dlp/issues/13831#issuecomment-3712613129) that only automatically translated captions are affected, and plain `en` can be one of those even on an English video. Ask for the original track with `--sub-langs en-orig`, or `--sub-langs ".*-orig"` when you don't know the spoken language. On three videos with automatic captions (yt-dlp 2026.10.26, home connection, 29 December 2026), `--sub-langs en` saved 0 of 3 and `--sub-langs "en-orig,en" -i` saved 3 of 3.
+
+**`HTTP Error 403: Forbidden`** is, in [a maintainer's words](https://github.com/yt-dlp/yt-dlp/issues/17103#issuecomment-4920973194), expected with an outdated yt-dlp, misused extractor arguments, a data center IP address, IPv6 (try `--force-ipv4`), a VPN or proxy, or mass downloads. So:
+
+1. Update with `yt-dlp -U`, or switch to the nightly build with `yt-dlp --update-to nightly`.
+2. Add `--skip-download` if you only need the text, so no video file is requested.
+3. Run it from a home connection, and add `-t sleep` for long lists.
+4. If video downloads still fail, read yt-dlp's [PO Token Guide](https://github.com/yt-dlp/yt-dlp/wiki/PO-Token-Guide).
+
+If it has to run on a server, a [hosted API](#hosted-apis) makes the requests from its own network instead of yours.
 
 ### How do I get the transcripts of every video in a YouTube channel or playlist?
 
 - **Free, on your own computer:** give [yt-dlp](https://github.com/yt-dlp/yt-dlp) the channel or playlist link instead of a video link. It saves one subtitle file per video:
 
   ```sh
-  yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs en --convert-subs srt "https://www.youtube.com/@CHANNEL/videos"
+  yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs "en-orig,en" -i --convert-subs srt "https://www.youtube.com/@CHANNEL/videos"
   ```
 
 - **From a server or on a schedule:** a script that uses a hosted API, such as [youtube-channel-transcript-downloader](https://github.com/tubeagentkit/youtube-channel-transcript-downloader) (written by GetYouTubeTranscript, needs an API key), which writes one text file per video and skips the ones you already have.
