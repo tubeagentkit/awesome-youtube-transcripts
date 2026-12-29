@@ -95,6 +95,16 @@ curl "https://getyoutubetranscript.com/api/v1/batch?id=BATCH_ID" -H "Authorizati
 
 For the next page of videos, call step 1 with `?continuation=TOKEN` instead of `?channel=`, using the `continuation_token` from the last reply. Step 1 lists normal videos; add `&tab=shorts` for Shorts. If step 3 returns a `next_offset`, add `&offset=` with that number to read the rest. To be told when a batch is done, pass a `webhook_url` in step 2. The [API docs](https://getyoutubetranscript.com/docs) list every field and the cost of each call. If you'd rather not write code, [this script](https://github.com/tubeagentkit/youtube-channel-transcript-downloader) does the whole channel for you.
 
+### How do I get a YouTube transcript translated into another language?
+
+First check whether the video already has captions in your language, because a track the creator added beats any machine translation. `yt-dlp --list-subs "VIDEO_URL"` lists them under "Available subtitles". If there is none:
+
+- **Only to read along while watching:** in the YouTube app, tap Settings > Captions > Auto-translate and pick a language ([YouTube Help](https://support.google.com/youtube/answer/100078?co=GENIE.Platform%3DAndroid&hl=en)). This changes the subtitles on the video and gives you no text to copy.
+- **As text, free:** get the transcript in its original language, then paste it into ChatGPT, Claude or another translator.
+- **As text, from code or an AI assistant:** a hosted API that translates for you. With GetYouTubeTranscript (which maintains this list), add `translate=es` to a [transcript request](https://getyoutubetranscript.com/docs) and the timestamps stay in place. Its Chrome extension and MCP server can translate too: [the three ways](https://getyoutubetranscript.com/translate-youtube-transcript).
+
+**Why the usual commands fail:** `youtube_transcript_api VIDEO_ID --translate es` and `yt-dlp --write-auto-subs --sub-langs es` ask YouTube for its machine-translated track, which YouTube often refuses. We tested this on 29 December 2026 from a home connection with youtube-transcript-api 1.2.6. The original captions came back 3 times out of 3, and the translated ones 0 times out of 3, reported as "YouTube is blocking requests from your IP". yt-dlp got `HTTP Error 429` for the translated track. Your address is not banned: ask for the original language and it works.
+
 ### How do I give Claude Code or Cursor access to YouTube videos?
 
 Add an MCP server that returns transcripts. Two ways, both from the [MCP servers](#mcp-servers) list:
