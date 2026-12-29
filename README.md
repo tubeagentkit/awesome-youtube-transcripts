@@ -7,6 +7,7 @@ Entries are open source unless they are in [Hosted APIs](#hosted-apis). Star cou
 ## Contents
 
 - [Which tool should I use?](#which-tool-should-i-use)
+- [Common questions](#common-questions)
 - [Libraries](#libraries)
 - [Speech-to-text for videos without captions](#speech-to-text-for-videos-without-captions)
 - [Hosted APIs](#hosted-apis)
@@ -29,6 +30,39 @@ Entries are open source unless they are in [Hosted APIs](#hosted-apis). Star cou
 | Let an AI assistant read YouTube videos | An [MCP server](#mcp-servers) or an [agent skill](#agent-skills) |
 | Read the transcript while watching, in the browser | A browser extension; [YouTube transcript Chrome extensions compared](https://getyoutubetranscript.com/best/youtube-transcript-chrome-extensions) (written by GetYouTubeTranscript) |
 | Summarize a video without writing code | See [Summarizers and apps](#summarizers-and-apps), or [YouTube video summarizers compared](https://getyoutubetranscript.com/best/youtube-video-summarizers) (written by GetYouTubeTranscript) |
+
+## Common questions
+
+### The YouTube Data API only downloads captions for my own videos. What is the alternative?
+
+Google's [`captions.download`](https://developers.google.com/youtube/v3/docs/captions/download) requires permission to edit the video's captions, so it does not work for other people's videos. For any public video with captions, use [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) or [yt-dlp](https://github.com/yt-dlp/yt-dlp#subtitle-options) on your own machine, or a [hosted API](#hosted-apis) from a server. None of these needs a Google API key.
+
+### youtube-transcript-api is blocked on my cloud server. What should I use instead?
+
+`RequestBlocked` and `IpBlocked` are about the network the request came from, not the video. Run the same script from a home or office connection, put it [behind proxies](https://github.com/jdepoix/youtube-transcript-api#working-around-ip-bans-requestblocked-or-ipblocked-exception), or call a [hosted API](#hosted-apis), where the provider handles the blocking. [What each error means](https://github.com/tubeagentkit/youtube-transcript-errors).
+
+### How do I download YouTube subtitles as an SRT file?
+
+With [yt-dlp](https://github.com/yt-dlp/yt-dlp) and ffmpeg installed:
+
+```sh
+yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs en --convert-subs srt "VIDEO_URL"
+```
+
+This saves the English subtitles, written or automatic, without the video. If YouTube starts answering `HTTP Error 429`, it is limiting your IP address: slow down with `-t sleep`, and see the [yt-dlp FAQ](https://github.com/yt-dlp/yt-dlp/wiki/FAQ).
+
+### Which transcript tools say why a video failed (private, age-restricted, no captions)?
+
+Checked in each project's source or docs on 2026-12-29:
+
+| Tool | How it reports the cause |
+| --- | --- |
+| [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api/blob/master/youtube_transcript_api/_errors.py) | Python exception classes, such as `TranscriptsDisabled`, `NoTranscriptFound`, `AgeRestricted`, `VideoUnavailable` and `VideoUnplayable` |
+| [TranscriptAPI](https://transcriptapi.com/docs/api/) | A `code` on every 404: `no_captions`, `video_unavailable` (deleted, private or members-only), `age_restricted`, `live_not_started`, `no_transcript_for_requested_languages` |
+| [Supadata](https://docs.supadata.ai) | HTTP 206 with `transcript-unavailable`, and HTTP 403 for private or restricted content |
+| [GetYouTubeTranscript](https://getyoutubetranscript.com/openapi.json) | `VIDEO_UNAVAILABLE` with a `reason` of `private`, `age_restricted`, `members_only` or `removed`; separate codes for disabled captions and a missing language |
+
+We found no separate code for region-blocked videos in any of the four.
 
 ## Libraries
 
