@@ -41,6 +41,29 @@ Google's [`captions.download`](https://developers.google.com/youtube/v3/docs/cap
 
 `RequestBlocked` and `IpBlocked` are about the network the request came from, not the video. Run the same script from a home or office connection, put it [behind proxies](https://github.com/jdepoix/youtube-transcript-api#working-around-ip-bans-requestblocked-or-ipblocked-exception), or call a [hosted API](#hosted-apis), where the provider handles the blocking. [What each error means](https://github.com/tubeagentkit/youtube-transcript-errors).
 
+### YouTube's "Show transcript" is not working or missing. How else can I get the transcript?
+
+Check these first. YouTube's own steps are "In the video description, click Show transcript" ([YouTube Help](https://support.google.com/youtube/answer/15930243?hl=en)):
+
+1. **You are looking in the three-dot menu.** The button is not there. On a computer, click the description under the video to expand it, then scroll to its Transcript section.
+2. **You are in a phone browser.** YouTube's mobile website has no transcript button. We opened the description of two captioned videos on m.youtube.com, signed out, on 29 December 2026, and neither had one, while youtube.com on a computer did. Use the YouTube app or a computer.
+3. **The video has no captions.** The transcript is made from captions, so there is no button without them. New uploads and live streams may get captions later.
+4. **The panel opens but stays empty.** Reload the page, then try a private window with extensions off.
+
+If the video has captions, you can skip YouTube's panel:
+
+- **In a browser:** paste the video link into a transcript website, such as [GetYouTubeTranscript](https://getyoutubetranscript.com) (which maintains this list), and copy the text.
+- **On the command line:** use yt-dlp, as in [the SRT question](#how-do-i-download-youtube-subtitles-as-an-srt-file).
+
+If it has none, use [speech-to-text](#speech-to-text-for-videos-without-captions) on the audio. More causes, including Shorts, live streams and members-only videos: [YouTube transcript not showing](https://getyoutubetranscript.com/youtube-transcript-not-showing).
+
+### What is the best way to get a YouTube transcript on my phone?
+
+- **To read along:** in the YouTube app, tap the video title to open the description, scroll to Transcript and tap Show transcript. YouTube Help describes following the text and jumping to a line, not copying it.
+- **To copy the text (iPhone or Android):** in the YouTube app, tap Share, then Copy link. Open a transcript website in Safari or Chrome, paste the link and copy the result. On [GetYouTubeTranscript](https://getyoutubetranscript.com) (which maintains this list) you can read and copy without an account, up to a daily limit; saving a file needs one.
+
+The mobile website, m.youtube.com, shows no transcript button, so opening the video in a phone browser does not help.
+
 ### How do I download YouTube subtitles as an SRT file?
 
 With [yt-dlp](https://github.com/yt-dlp/yt-dlp) and ffmpeg installed:
