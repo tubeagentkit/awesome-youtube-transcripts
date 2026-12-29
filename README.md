@@ -95,9 +95,10 @@ Add an MCP server that returns transcripts. Two ways, both from the [MCP servers
 
 In Cursor, add the same command or address in the MCP settings. The agent reads what is said in the video, not what is only shown on screen.
 
-### How do I get YouTube transcripts in n8n or Make?
+### How do I get YouTube transcripts in Zapier, n8n or Make?
 
-- **Any plan, both tools:** call a [hosted API](#hosted-apis) with the HTTP Request node in n8n or the HTTP module in Make. For example, with GetYouTubeTranscript: `GET https://getyoutubetranscript.com/api/v1/transcript?url=VIDEO_URL` and the header `Authorization: Bearer YOUR_API_KEY`.
+- **All three:** call a [hosted API](#hosted-apis) with a Webhooks by Zapier GET step, the HTTP Request node in n8n or the HTTP module in Make. Zapier includes Webhooks in its [paid plans only](https://help.zapier.com/hc/en-us/articles/8496326446989-Send-webhooks-in-Zaps). For example, with GetYouTubeTranscript: `GET https://getyoutubetranscript.com/api/v1/transcript?url=VIDEO_URL` and the header `Authorization: Bearer YOUR_API_KEY`.
+- **Zapier, with an app:** the [GetYouTubeTranscript app](https://getyoutubetranscript.com/integrations/zapier) adds a transcript step to a Zap (by invite link, needs an API key).
 - **Self-hosted n8n:** install a community node from npm, such as [n8n-nodes-getyoutubetranscript](https://github.com/tubeagentkit/n8n-nodes-getyoutubetranscript) (by GetYouTubeTranscript). n8n Cloud only allows [verified community nodes](https://docs.n8n.io/integrations/community-nodes/installation/), so use the HTTP Request node there.
 
 A script that scrapes YouTube directly often fails in these tools, because they run in the cloud and YouTube blocks many cloud IP addresses.
