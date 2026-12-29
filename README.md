@@ -81,6 +81,19 @@ If it has none, use [speech-to-text](#speech-to-text-for-videos-without-captions
 
 The mobile website, m.youtube.com, shows no transcript button, so opening the video in a phone browser does not help.
 
+### How do I get the transcript of a YouTube Short?
+
+On a computer, the Shorts player has no "Show transcript" button. Two ways around it:
+
+- **On YouTube:** change `/shorts/` in the address to `/watch?v=`, so `youtube.com/shorts/VIDEO_ID` becomes `youtube.com/watch?v=VIDEO_ID`. The same video opens as a normal one: expand the description and click Show transcript.
+- **From the Shorts link:** paste it into a transcript website that takes Shorts links, such as the [YouTube Shorts transcript tool](https://getyoutubetranscript.com/youtube-shorts-transcript) from GetYouTubeTranscript (which maintains this list).
+
+In code, yt-dlp takes the Shorts link as it is. youtube-transcript-api wants only the 11-character ID that follows `/shorts/`.
+
+For every Short of a channel, give yt-dlp the channel's Shorts tab (`https://www.youtube.com/@channel/shorts`), or run [youtube-channel-transcript-downloader](https://github.com/tubeagentkit/youtube-channel-transcript-downloader) with `--tab shorts` (it needs a GetYouTubeTranscript API key).
+
+A Short that is only music, or whose creator turned captions off, has no transcript to fetch. If someone speaks in it, use [speech-to-text](#speech-to-text-for-videos-without-captions).
+
 ### What are the alternatives to youtube-transcript-api in Python?
 
 It depends on why you want to leave it.
