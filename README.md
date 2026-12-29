@@ -56,7 +56,7 @@ Without `to_raw_data()` you may see `'FetchedTranscriptSnippet' object is not su
 
 ### Why does youtube-transcript (npm) say "Transcript is disabled on this video" when the video has captions?
 
-Often because YouTube blocked your server, not because of the video. In version 1.3.1 the package gives this message whenever the page has no caption list, and YouTube's "confirm you're not a bot" page has none. An HTTP 429 can also show up as `The video is no longer available` or `No transcripts are available for this video`. Open the video in a browser: if captions show there, run the code from a home or office connection, send it through a proxy, or call a [hosted API](#hosted-apis). [What each message can mean](https://github.com/tubeagentkit/youtube-transcript-errors#javascript-youtube-transcript-on-npm).
+Often because YouTube blocked your server, not because of the video. In version 1.3.1 the package gives this message whenever the page has no caption list, and YouTube's "confirm you're not a bot" page has none. An HTTP 429 can also show up as `The video is no longer available` or `No transcripts are available for this video`. Open the video in a browser: if captions show there, you are blocked. [youtube-transcript-plus](https://github.com/ericmmartin/youtube-transcript-plus) 2.0.6 and later reports these blocks as `YoutubeTranscriptTooManyRequestError` instead. To get past a block, run the code from a home or office connection, send it through a proxy, or call a [hosted API](#hosted-apis). [What each message can mean](https://github.com/tubeagentkit/youtube-transcript-errors#javascript-youtube-transcript-on-npm).
 
 ### YouTube's "Show transcript" is not working or missing. How else can I get the transcript?
 
@@ -260,6 +260,7 @@ We found no separate code for region-blocked videos in any of the four.
 
 - [YouTube.js](https://github.com/LuanRT/YouTube.js) - Client for YouTube's internal InnerTube API. `getTranscript()` returns timed segments ([example](https://github.com/LuanRT/YouTube.js/tree/main/examples/transcript)).
 - [youtube-transcript](https://github.com/Kakulukian/youtube-transcript) - Small npm package with a single `fetchTranscript()` call. Uses an unofficial endpoint, so it can break when YouTube changes.
+- [youtube-transcript-plus](https://github.com/ericmmartin/youtube-transcript-plus) - TypeScript package that lists available languages, exports SRT and WebVTT, caches results and takes your own `fetch` for proxies. Since 2.0.6 it reports a block by YouTube as a block, not as missing captions.
 
 ## Speech-to-text for videos without captions
 
