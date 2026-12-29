@@ -85,6 +85,29 @@ It depends on why you want to leave it.
 
 **The video has no captions:** none of these can help. Use [speech-to-text](#speech-to-text-for-videos-without-captions).
 
+### What are the alternatives to Apify's YouTube transcript scrapers?
+
+**First check the scraper itself.** Each one on Apify is an "Actor", maintained by the developer who published it. If yours stopped working, look for the [Under maintenance label](https://docs.apify.com/actors/store) and read its Issues tab. Another transcript Actor may fix it without leaving Apify, but compare what each one charges for: a result, a start, or both.
+
+**Move to a transcript API when your code asks for one video and waits for the answer.** Apify can do that too, but its waiting call starts an Actor run each time and [answers 408 if the run takes over 300 seconds](https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post). With a transcript API it is one request:
+
+```sh
+curl "https://getyoutubetranscript.com/api/v1/transcript?v=VIDEO_ID" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+| You need | Look at |
+| --- | --- |
+| YouTube transcripts, plus search, channels and playlists | [GetYouTubeTranscript](https://getyoutubetranscript.com/youtube-transcript-api) (maintains this list) or [TranscriptAPI](https://transcriptapi.com/docs/api/) |
+| One endpoint for YouTube, TikTok, Instagram, X and Facebook | [Supadata](https://docs.supadata.ai/get-transcript) |
+| Transcripts next to other social media data | [ScrapeCreators](https://docs.scrapecreators.com/v1/youtube/video/transcript/) |
+| Speech-to-text for your own files as well | [YouTubeTranscript.dev](https://www.youtubetranscript.dev/api-docs) |
+| Something free on your own computer | [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) or [yt-dlp](https://github.com/yt-dlp/yt-dlp#subtitle-options) |
+
+**Stay with Apify** if you also scrape other websites there, or rely on its [schedules](https://docs.apify.com/actors/running/schedules) and stored datasets.
+
+Read from each service's own documentation on 29 December 2026; apart from our own API, we did not test them for this answer.
+
 ### How do I download YouTube subtitles as an SRT file?
 
 With [yt-dlp](https://github.com/yt-dlp/yt-dlp) and ffmpeg installed:
