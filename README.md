@@ -64,6 +64,31 @@ This saves the English subtitles, written or automatic, without the video. If Yo
 
 Expect some gaps: of 15,862 different videos GetYouTubeTranscript fetched live from 15 to 28 December 2026, about 15% had no captions.
 
+### How do I give Claude Code or Cursor access to YouTube videos?
+
+Add an MCP server that returns transcripts. Two ways, both from the [MCP servers](#mcp-servers) list:
+
+- **Local, no account:** [jkawamoto/mcp-youtube-transcript](https://github.com/jkawamoto/mcp-youtube-transcript) runs on your computer and needs [uv](https://docs.astral.sh/uv):
+
+  ```sh
+  claude mcp add youtube-transcript -- uvx --from git+https://github.com/jkawamoto/mcp-youtube-transcript mcp-youtube-transcript
+  ```
+
+- **Hosted, nothing to install:** [tubeagentkit/youtube-mcp](https://github.com/tubeagentkit/youtube-mcp) (by GetYouTubeTranscript, needs an account) also searches YouTube and lists channels and playlists. Run this, then type `/mcp` in Claude Code to sign in:
+
+  ```sh
+  claude mcp add --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp
+  ```
+
+In Cursor, add the same command or address in the MCP settings. The agent reads what is said in the video, not what is only shown on screen.
+
+### How do I get YouTube transcripts in n8n or Make?
+
+- **Any plan, both tools:** call a [hosted API](#hosted-apis) with the HTTP Request node in n8n or the HTTP module in Make. For example, with GetYouTubeTranscript: `GET https://getyoutubetranscript.com/api/v1/transcript?url=VIDEO_URL` and the header `Authorization: Bearer YOUR_API_KEY`.
+- **Self-hosted n8n:** install a community node from npm, such as [n8n-nodes-getyoutubetranscript](https://github.com/tubeagentkit/n8n-nodes-getyoutubetranscript) (by GetYouTubeTranscript). n8n Cloud only allows [verified community nodes](https://docs.n8n.io/integrations/community-nodes/installation/), so use the HTTP Request node there.
+
+A script that scrapes YouTube directly often fails in these tools, because they run in the cloud and YouTube blocks many cloud IP addresses.
+
 ### Which transcript tools say why a video failed (private, age-restricted, no captions)?
 
 Checked in each project's source or docs on 2026-12-29:
