@@ -51,6 +51,19 @@ yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs en --convert-s
 
 This saves the English subtitles, written or automatic, without the video. If YouTube starts answering `HTTP Error 429`, it is limiting your IP address: slow down with `-t sleep`, and see the [yt-dlp FAQ](https://github.com/yt-dlp/yt-dlp/wiki/FAQ).
 
+### How do I get the transcripts of every video in a YouTube channel or playlist?
+
+- **Free, on your own computer:** give [yt-dlp](https://github.com/yt-dlp/yt-dlp) the channel or playlist link instead of a video link. It saves one subtitle file per video:
+
+  ```sh
+  yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs en --convert-subs srt "https://www.youtube.com/@CHANNEL/videos"
+  ```
+
+- **From a server or on a schedule:** a script that uses a hosted API, such as [youtube-channel-transcript-downloader](https://github.com/tubeagentkit/youtube-channel-transcript-downloader) (written by GetYouTubeTranscript, needs an API key), which writes one text file per video and skips the ones you already have.
+- **Without code:** the [channel transcript tool](https://getyoutubetranscript.com/youtube-channel-transcripts) (by GetYouTubeTranscript) takes 10 videos at a time in the browser, or 100 signed in to an account.
+
+Expect some gaps: of 15,862 different videos GetYouTubeTranscript fetched live from 15 to 28 December 2026, about 15% had no captions.
+
 ### Which transcript tools say why a video failed (private, age-restricted, no captions)?
 
 Checked in each project's source or docs on 2026-12-29:
