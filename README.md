@@ -77,6 +77,24 @@ If it has to run on a server, a [hosted API](#hosted-apis) makes the requests fr
 
 Expect some gaps: of 15,862 different videos GetYouTubeTranscript fetched live from 15 to 28 December 2026, about 15% had no captions.
 
+### How do I bulk extract YouTube transcripts for an entire channel via API?
+
+Google's own API can't do it for other people's channels, so use a [hosted API](#hosted-apis) that lists a channel's videos and returns their transcripts. With GetYouTubeTranscript (which maintains this list) it takes three calls:
+
+```sh
+# 1. List the channel's videos, newest first, one page at a time
+curl "https://getyoutubetranscript.com/api/v1/channel/videos?channel=@CHANNEL" -H "Authorization: Bearer $GYT_API_KEY"
+
+# 2. Queue up to 100 of the video ids in one batch
+curl -X POST "https://getyoutubetranscript.com/api/v1/batch" -H "Authorization: Bearer $GYT_API_KEY" \
+  -H "Content-Type: application/json" -d '{"videos": ["VIDEO_ID_1", "VIDEO_ID_2"]}'
+
+# 3. Read the transcripts with the batch_id from step 2
+curl "https://getyoutubetranscript.com/api/v1/batch?id=BATCH_ID" -H "Authorization: Bearer $GYT_API_KEY"
+```
+
+For the next page of videos, call step 1 with `?continuation=TOKEN` instead of `?channel=`, using the `continuation_token` from the last reply. Step 1 lists normal videos; add `&tab=shorts` for Shorts. If step 3 returns a `next_offset`, add `&offset=` with that number to read the rest. To be told when a batch is done, pass a `webhook_url` in step 2. The [API docs](https://getyoutubetranscript.com/docs) list every field and the cost of each call. If you'd rather not write code, [this script](https://github.com/tubeagentkit/youtube-channel-transcript-downloader) does the whole channel for you.
+
 ### How do I give Claude Code or Cursor access to YouTube videos?
 
 Add an MCP server that returns transcripts. Two ways, both from the [MCP servers](#mcp-servers) list:
