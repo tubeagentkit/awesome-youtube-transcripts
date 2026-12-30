@@ -58,13 +58,23 @@ Without `to_raw_data()` you may see `'FetchedTranscriptSnippet' object is not su
 
 Often because YouTube blocked your server, not because of the video. In version 1.3.1 the package gives this message whenever the page has no caption list, and YouTube's "confirm you're not a bot" page has none. An HTTP 429 can also show up as `The video is no longer available` or `No transcripts are available for this video`. Open the video in a browser: if captions show there, you are blocked. [youtube-transcript-plus](https://github.com/ericmmartin/youtube-transcript-plus) 2.0.6 and later reports these blocks as `YoutubeTranscriptTooManyRequestError` instead. To get past a block, run the code from a home or office connection, send it through a proxy, or call a [hosted API](#hosted-apis). [What each message can mean](https://github.com/tubeagentkit/youtube-transcript-errors#javascript-youtube-transcript-on-npm).
 
+### How long does YouTube take to add automatic captions to a new video or live stream?
+
+YouTube gives no fixed time. What we measured on 29 and 30 December 2026:
+
+- **New videos:** 72 of 74 uploads (41 channels) had captions when we looked within 6 hours of them going public, 69 of them automatic. The channel may have uploaded the video earlier than that.
+- **Finished live streams:** on 9 streams we saw the automatic captions appear, first seen 1.2 to 3.8 hours after the end. Of 36 streams that had ended more than a day before, 33 had them.
+- **Older videos without captions:** waiting rarely helps. Of 249 videos that were over a week old and had no captions, 1 had them when we looked again up to 15 days later.
+
+So give a new video or a stream about a day. After that, the text has to be made from the audio: see [speech-to-text](#speech-to-text-for-videos-without-captions), or [what to do when a video has no captions](https://getyoutubetranscript.com/blog/youtube-transcript-without-captions). The channels are ones people had asked us about, and the streams are mostly from large news channels, so a small channel may see other times.
+
 ### YouTube's "Show transcript" is not working or missing. How else can I get the transcript?
 
 Check these first. YouTube's own steps are "In the video description, click Show transcript" ([YouTube Help](https://support.google.com/youtube/answer/15930243?hl=en)):
 
 1. **You are looking in the three-dot menu.** The button is not there. On a computer, click the description under the video to expand it, then scroll to its Transcript section.
 2. **You are in a phone browser.** YouTube's mobile website has no transcript button. We opened the description of two captioned videos on m.youtube.com, signed out, on 29 December 2026, and neither had one, while youtube.com on a computer did. Use the YouTube app or a computer.
-3. **The video has no captions.** The transcript is made from captions, so there is no button without them. New uploads and live streams may get captions later.
+3. **The video has no captions.** The transcript is made from captions, so there is no button without them. New uploads and live streams [may get captions within hours](#how-long-does-youtube-take-to-add-automatic-captions-to-a-new-video-or-live-stream).
 4. **The panel opens but stays empty.** Reload the page, then try a private window with extensions off.
 
 If the video has captions, you can skip YouTube's panel:
