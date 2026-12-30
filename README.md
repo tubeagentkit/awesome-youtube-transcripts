@@ -268,7 +268,7 @@ Checked in each project's source or docs on 2026-12-29:
 | [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api/blob/master/youtube_transcript_api/_errors.py) | Python exception classes, such as `TranscriptsDisabled`, `NoTranscriptFound`, `AgeRestricted`, `VideoUnavailable` and `VideoUnplayable` |
 | [TranscriptAPI](https://transcriptapi.com/docs/api/) | A `code` on every 404: `no_captions`, `video_unavailable` (deleted, private or members-only), `age_restricted`, `live_not_started`, `no_transcript_for_requested_languages` |
 | [Supadata](https://docs.supadata.ai) | HTTP 206 with `transcript-unavailable`, and HTTP 403 for private or restricted content |
-| [GetYouTubeTranscript](https://getyoutubetranscript.com/openapi.json) | `VIDEO_UNAVAILABLE` with a `reason` of `private`, `age_restricted`, `members_only` or `removed`; separate codes for disabled captions and a missing language |
+| [GetYouTubeTranscript](https://getyoutubetranscript.com/openapi.json) | `VIDEO_UNAVAILABLE` with a `reason` of `private`, `age_restricted`, `members_only` or `removed`; `TRANSCRIPT_DISABLED` for no captions, with a `reason` of `live_now` or `upcoming` for a stream that has not ended (added 2026-12-30); a separate code for a missing language |
 
 We found no separate code for region-blocked videos in any of the four.
 
