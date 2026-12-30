@@ -346,6 +346,7 @@ Side-by-side comparison of these and other YouTube MCP servers (hosted and local
 - [DevRico003/youtube_summarizer](https://github.com/DevRico003/youtube_summarizer) - Next.js app for AI summaries of YouTube videos.
 - [jimmc414/onefilellm](https://github.com/jimmc414/onefilellm) - Combines GitHub repos, papers, web pages and YouTube transcripts into one text file for an LLM prompt.
 - [tubeagentkit/youtube-transcript-userscript](https://github.com/tubeagentkit/youtube-transcript-userscript) - Userscript for Tampermonkey or Violentmonkey that adds a Transcript button to YouTube videos and Shorts, opening the timestamped transcript on GetYouTubeTranscript in a new tab.
+- [TranscriptWorks](https://transcriptworks.com/youtube-transcript) - Free YouTube transcript generator with no sign-up. Paste a link and download the transcript as text, SRT or VTT.
 
 ## Bulk and archiving
 
