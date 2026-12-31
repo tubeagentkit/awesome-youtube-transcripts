@@ -28,7 +28,7 @@ Entries are open source unless they are in [Hosted APIs](#hosted-apis). Star cou
 | Fetch transcripts from a server or cloud function | A [hosted API](#hosted-apis), or a library behind your own proxies. YouTube often blocks requests from cloud IP ranges ([details](https://github.com/jdepoix/youtube-transcript-api#working-around-ip-bans-requestblocked-or-ipblocked-exception)) |
 | Download every transcript from a channel or playlist | [yt-dlp](https://github.com/yt-dlp/yt-dlp#subtitle-options) on your own machine, or a script from [Bulk and archiving](#bulk-and-archiving) |
 | Do the same without code | A web tool where you paste the link, such as GetYouTubeTranscript's [channel tool](https://getyoutubetranscript.com/youtube-channel-transcripts) or [playlist tool](https://getyoutubetranscript.com/youtube-playlist-extractor) (maintains this list; 10 videos a run, 100 signed in) |
-| Let an AI assistant read YouTube videos | An [MCP server](#mcp-servers) or an [agent skill](#agent-skills) |
+| Let an AI assistant read YouTube videos | An [MCP server](#what-is-the-best-youtube-mcp-server-for-claude-or-chatgpt) or an [agent skill](#agent-skills) |
 | Read the transcript while watching, in the browser | A browser extension; [YouTube transcript Chrome extensions compared](https://getyoutubetranscript.com/best/youtube-transcript-chrome-extensions) (written by GetYouTubeTranscript) |
 | Summarize a video without writing code | See [Summarizers and apps](#summarizers-and-apps), or [YouTube video summarizers compared](https://getyoutubetranscript.com/best/youtube-video-summarizers) (written by GetYouTubeTranscript) |
 
@@ -233,6 +233,20 @@ First check whether the video already has captions in your language, because a t
 - **As text, from code or an AI assistant:** a hosted API that translates for you. With GetYouTubeTranscript (which maintains this list), add `translate=es` to a [transcript request](https://getyoutubetranscript.com/docs) and the timestamps stay in place. Its Chrome extension and MCP server can translate too: [the three ways](https://getyoutubetranscript.com/translate-youtube-transcript).
 
 **Why the usual commands fail:** `youtube_transcript_api VIDEO_ID --translate es` and `yt-dlp --write-auto-subs --sub-langs es` ask YouTube for its machine-translated track, which YouTube often refuses. We tested this on 29 December 2026 from a home connection with youtube-transcript-api 1.2.6. The original captions came back 9 times out of 9 on eight videos, and the translated ones 0 times out of 8, reported as "YouTube is blocking requests from your IP" (`IpBlocked`). yt-dlp got `HTTP Error 429` for the translated track. To tell this apart from a real IP block, ask for the original language: if that works, only the translation is being refused. [IpBlocked explained](https://github.com/tubeagentkit/youtube-transcript-errors/blob/main/errors/ipblocked.md) has the code to handle it and the library maintainer's own explanation.
+
+### What is the best YouTube MCP server for Claude or ChatGPT?
+
+It depends on what you need from YouTube. ChatGPT connects to a server by its web address, so for ChatGPT pick a hosted one. Claude Desktop, Claude Code and Cursor also run local ones.
+
+| MCP server | Pick it when | Runs | Account |
+| --- | --- | --- | --- |
+| [GetYouTubeTranscript](https://github.com/tubeagentkit/youtube-mcp) (maintains this list) | You want transcripts plus YouTube search, channels, playlists and comments, and a transcript made from the audio when a video has no captions | Hosted | Yes |
+| [TubeAlfred](https://github.com/tubealfred/youtube-mcp) | You also want trending videos and hashtag search | Hosted | Yes |
+| [BulkTranscripts](https://github.com/pratie/bulktranscripts-mcp) | You want up to 1,000 videos of a channel or playlist in one job | Hosted | Yes |
+| [Promethic Labs YouTube MCP](https://github.com/Promethic-Labs/youtube-mcp) | You use Claude Desktop and want a one-click install; search and comments need your own YouTube API key | On your computer | No |
+| [jkawamoto/mcp-youtube-transcript](https://github.com/jkawamoto/mcp-youtube-transcript) | You only need transcripts and want them free and local | On your computer | No |
+
+Taken from each project's own page on 31 December 2026; we did not test the other servers. The hosted ones have a free allowance and then cost money: see each project's pricing page. More servers, with setup steps: [YouTube MCP servers compared](https://getyoutubetranscript.com/best/youtube-mcp-servers) (written by GetYouTubeTranscript).
 
 ### How do I give Claude Code or Cursor access to YouTube videos?
 
