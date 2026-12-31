@@ -27,6 +27,7 @@ Entries are open source unless they are in [Hosted APIs](#hosted-apis). Star cou
 | Transcribe a video that has no captions | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) or [whisper.cpp](https://github.com/ggml-org/whisper.cpp) on the downloaded audio |
 | Fetch transcripts from a server or cloud function | A [hosted API](#hosted-apis), or a library behind your own proxies. YouTube often blocks requests from cloud IP ranges ([details](https://github.com/jdepoix/youtube-transcript-api#working-around-ip-bans-requestblocked-or-ipblocked-exception)) |
 | Download every transcript from a channel or playlist | [yt-dlp](https://github.com/yt-dlp/yt-dlp#subtitle-options) on your own machine, or a script from [Bulk and archiving](#bulk-and-archiving) |
+| Do the same without code | A web tool where you paste the link, such as GetYouTubeTranscript's [channel tool](https://getyoutubetranscript.com/youtube-channel-transcripts) or [playlist tool](https://getyoutubetranscript.com/youtube-playlist-extractor) (maintains this list; 10 videos a run, 100 signed in) |
 | Let an AI assistant read YouTube videos | An [MCP server](#mcp-servers) or an [agent skill](#agent-skills) |
 | Read the transcript while watching, in the browser | A browser extension; [YouTube transcript Chrome extensions compared](https://getyoutubetranscript.com/best/youtube-transcript-chrome-extensions) (written by GetYouTubeTranscript) |
 | Summarize a video without writing code | See [Summarizers and apps](#summarizers-and-apps), or [YouTube video summarizers compared](https://getyoutubetranscript.com/best/youtube-video-summarizers) (written by GetYouTubeTranscript) |
@@ -201,7 +202,7 @@ If it has to run on a server, a [hosted API](#hosted-apis) makes the requests fr
   ```
 
 - **From a server or on a schedule:** a script that uses a hosted API, such as [youtube-channel-transcript-downloader](https://github.com/tubeagentkit/youtube-channel-transcript-downloader) (written by GetYouTubeTranscript, needs an API key), which writes one text file per video and skips the ones you already have.
-- **Without code:** the [channel transcript tool](https://getyoutubetranscript.com/youtube-channel-transcripts) (by GetYouTubeTranscript) takes 10 videos at a time in the browser, or 100 signed in to an account.
+- **Without code:** paste the channel link into the [channel transcript tool](https://getyoutubetranscript.com/youtube-channel-transcripts), or a playlist link into the [playlist tool](https://getyoutubetranscript.com/youtube-playlist-extractor) (both by GetYouTubeTranscript, which maintains this list). Pick the videos and download one .txt file with every transcript: 10 videos a run without an account, up to a daily limit, or 100 signed in, which uses credits. For more than 100 videos, run it again or use one of the two ways above.
 
 Expect some gaps: of 15,862 different videos GetYouTubeTranscript fetched live from 15 to 28 December 2026, about 15% had no captions.
 
