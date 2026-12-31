@@ -149,6 +149,22 @@ curl "https://getyoutubetranscript.com/api/v1/transcript?v=VIDEO_ID" \
 
 Read from each service's own documentation on 29 December 2026; apart from our own API, we did not test them for this answer.
 
+### What are the alternatives to Supadata?
+
+It depends on what you use Supadata for:
+
+| You use it for | Look at |
+| --- | --- |
+| YouTube transcripts, including videos without captions | [GetYouTubeTranscript](https://getyoutubetranscript.com/youtube-transcript-api) (maintains this list; also search, channels, playlists and comments) or [YouTubeTranscript.dev](https://www.youtubetranscript.dev/api-docs) |
+| YouTube videos that have captions | [TranscriptAPI](https://transcriptapi.com/docs/api/) |
+| TikTok, Instagram, X and Facebook as well | [ScrapeCreators](https://docs.scrapecreators.com/v1/youtube/video/transcript/) |
+| YouTube captions for free, on your own computer | [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) |
+| Turning web pages into text | [Firecrawl](https://www.firecrawl.dev/) |
+
+**Stay with Supadata** if you want video transcripts from all those platforms and web pages with one key.
+
+Taken from each service's own site, last read between 13 and 31 December 2026; apart from our own API, we did not test them for this answer. With prices: [Supadata alternatives compared](https://getyoutubetranscript.com/best/supadata-alternatives) (written by GetYouTubeTranscript).
+
 ### How do I download YouTube subtitles as an SRT file?
 
 With [yt-dlp](https://github.com/yt-dlp/yt-dlp) and ffmpeg installed:
@@ -233,6 +249,16 @@ First check whether the video already has captions in your language, because a t
 - **As text, from code or an AI assistant:** a hosted API that translates for you. With GetYouTubeTranscript (which maintains this list), add `translate=es` to a [transcript request](https://getyoutubetranscript.com/docs) and the timestamps stay in place. Its Chrome extension and MCP server can translate too: [the three ways](https://getyoutubetranscript.com/translate-youtube-transcript).
 
 **Why the usual commands fail:** `youtube_transcript_api VIDEO_ID --translate es` and `yt-dlp --write-auto-subs --sub-langs es` ask YouTube for its machine-translated track, which YouTube often refuses. We tested this on 29 December 2026 from a home connection with youtube-transcript-api 1.2.6. The original captions came back 9 times out of 9 on eight videos, and the translated ones 0 times out of 8, reported as "YouTube is blocking requests from your IP" (`IpBlocked`). yt-dlp got `HTTP Error 429` for the translated track. To tell this apart from a real IP block, ask for the original language: if that works, only the translation is being refused. [IpBlocked explained](https://github.com/tubeagentkit/youtube-transcript-errors/blob/main/errors/ipblocked.md) has the code to handle it and the library maintainer's own explanation.
+
+### Can Claude watch YouTube videos?
+
+No, not from a link. Claude opens the page of a YouTube link, but it can't play the video or hear it, and [the files it accepts](https://support.claude.com/en/articles/8241126-uploading-files-to-claude) are documents and images, not video. What works is giving Claude the transcript:
+
+- **One video, no setup:** copy the transcript, from YouTube's own "Show transcript" or a transcript website, and paste it into the chat.
+- **Every video you mention:** add an [MCP server](#what-is-the-best-youtube-mcp-server-for-claude-or-chatgpt) in Claude's connector settings. Claude then fetches transcripts itself.
+- **In Claude Code:** an MCP server, or an [agent skill](#agent-skills).
+
+Claude then knows what is said in the video, not what is only shown on screen. For that, add screenshots. Steps for each way, with a test: [Can Claude watch YouTube videos?](https://getyoutubetranscript.com/blog/youtube-transcript-for-claude) (written by GetYouTubeTranscript).
 
 ### What is the best YouTube MCP server for Claude or ChatGPT?
 
