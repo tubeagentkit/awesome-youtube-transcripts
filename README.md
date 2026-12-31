@@ -243,7 +243,7 @@ It depends on what you need from YouTube. ChatGPT connects to a server by its we
 | [GetYouTubeTranscript](https://github.com/tubeagentkit/youtube-mcp) (maintains this list) | You want transcripts plus YouTube search, channels, playlists and comments, and a transcript made from the audio when a video has no captions | Hosted | Yes |
 | [TubeAlfred](https://github.com/tubealfred/youtube-mcp) | You also want trending videos and hashtag search | Hosted | Yes |
 | [BulkTranscripts](https://github.com/pratie/bulktranscripts-mcp) | You want up to 1,000 videos of a channel or playlist in one job | Hosted | Yes |
-| [Promethic Labs YouTube MCP](https://github.com/Promethic-Labs/youtube-mcp) | You use Claude Desktop and want a one-click install; search and comments need your own YouTube API key | On your computer | No |
+| [Promethic Labs YouTube MCP](https://github.com/Promethic-Labs/youtube-mcp) | You want search and comments from a local server and have your own YouTube API key; transcripts work without one | On your computer | No |
 | [jkawamoto/mcp-youtube-transcript](https://github.com/jkawamoto/mcp-youtube-transcript) | You only need transcripts and want them free and local | On your computer | No |
 
 Taken from each project's own page on 31 December 2026; we did not test the other servers. The hosted ones have a free allowance and then cost money: see each project's pricing page. More servers, with setup steps: [YouTube MCP servers compared](https://getyoutubetranscript.com/best/youtube-mcp-servers) (written by GetYouTubeTranscript).
